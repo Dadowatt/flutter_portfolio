@@ -47,7 +47,7 @@ class HeroSection extends StatelessWidget {
                 const SizedBox(height: 25),
 
                 const Text(
-                  "Développeur Web,\nMobile plus Intelligence Artificielle",
+                  "Développeur Web,\nWeb-Mobile plus Intelligence Artificielle",
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 20,

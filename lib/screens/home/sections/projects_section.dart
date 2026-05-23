@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/core/constants/colors.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
 
+  Future<void> openGithub(String url) async {
+
+    final Uri uri = Uri.parse(url);
+
+    if (!await launchUrl(uri)) {
+      throw Exception('Impossible d’ouvrir le lien');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 80,
@@ -14,37 +25,79 @@ class ProjectsSection extends StatelessWidget {
 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
 
           const Text(
-            "Mes Projets",
+            "Ce que je peux faire",
             style: TextStyle(
               color: Colors.white,
-              fontSize: 40,
+              fontSize: 42,
               fontWeight: FontWeight.bold,
             ),
           ),
 
-          const SizedBox(height: 50),
+          const SizedBox(height: 20),
+
+          const Text(
+            "Quelques projets récents réalisés avec Flutter, Web et IA.",
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 18,
+            ),
+          ),
+
+          const SizedBox(height: 60),
 
           Wrap(
-            spacing: 25,
-            runSpacing: 25,
+            spacing: 30,
+            runSpacing: 30,
+
             children: [
 
-              _projectCard(
-                "Portfolio Flutter",
-                "Application portfolio moderne réalisée avec Flutter.",
+              projectCard(
+                image: 'assets/images/project1.jpg',
+                title: 'Maktaba Islam (Ebook)',
+                description:
+                    'Bibliothèque numérique islamique',
+
+                technologies: [
+                  'PHP',
+                  'Laravel',
+                  'Bootstrap',
+                ],
+
+                githubUrl: 'https://github.com/Dadowatt/Projet-maktabislamiya',
               ),
 
-              _projectCard(
-                "Application IA",
-                "Projet intégrant des fonctionnalités d'intelligence artificielle.",
+              projectCard(
+                image: 'assets/images/project2.jpg',
+                title: 'Star Buffet',
+                description:
+                    'Plateforme de gestion de traiteurs',
+
+                technologies: [
+                  'Python',
+                  'MySQL',
+                  'Bootstrap',
+                ],
+
+                githubUrl: 'https://github.com/Dadowatt/starbuffet_project',
               ),
 
-              _projectCard(
-                "Site E-commerce",
-                "Plateforme e-commerce responsive développée en Django.",
+              projectCard(
+                image: 'assets/images/project3.jpg',
+                title: 'JOj News',
+                description:
+                    'Journal Officiel des Supporters',
+
+                technologies: [
+                  'Python',
+                  'MySQL',
+                  'Bootstrap',
+                ],
+
+                githubUrl: 'https://github.com/Dadowatt/joj_news',
               ),
             ],
           ),
@@ -53,50 +106,111 @@ class ProjectsSection extends StatelessWidget {
     );
   }
 
-  Widget _projectCard(String title, String description) {
-    return Container(
-      width: 350,
-      padding: const EdgeInsets.all(25),
+  Widget projectCard({
+    required String image,
+    required String title,
+    required String description,
+    required List<String> technologies,
+    required String githubUrl,
+  }) {
 
-      decoration: BoxDecoration(
-        color: AppColors.cardColor,
-        borderRadius: BorderRadius.circular(20),
-      ),
+    return InkWell(
+      borderRadius: BorderRadius.circular(30),
 
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      onTap: () {
+        openGithub(githubUrl);
+      },
 
-          Container(
-            height: 180,
-            decoration: BoxDecoration(
-              color: Colors.black26,
-              borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: 360,
+
+        decoration: BoxDecoration(
+          color: AppColors.cardColor,
+          borderRadius: BorderRadius.circular(30),
+        ),
+
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+
+          children: [
+
+            /// IMAGE
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(30),
+              ),
+
+              child: Image.asset(
+                image,
+                height: 220,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
 
-          const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.all(25),
 
-          Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+
+                children: [
+
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  Text(
+                    description,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 16,
+                      height: 1.7,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+
+                    children: technologies.map((tech) {
+
+                      return Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor.withOpacity(0.15),
+
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+
+                        child: Text(
+                          tech,
+                          style: const TextStyle(
+                            color: AppColors.primaryColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
             ),
-          ),
-
-          const SizedBox(height: 15),
-
-          Text(
-            description,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 16,
-              height: 1.6,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
